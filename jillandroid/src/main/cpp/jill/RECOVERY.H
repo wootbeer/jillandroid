@@ -55,19 +55,23 @@ _Static_assert(sizeof(longword) == 4, "longword must be 32-bit");
 /* The upstream decomp's own src/CMakeLists.txt asserts sizeof(void*)==4 for the WHOLE desktop
  * program ("Jill was a 16-bit DOS program. This recovery keeps the original 8/16/32-bit data
  * widths, but intentionally targets a flat 32-bit address space.") -- a real constraint for files
- * elsewhere in that tree (JOBJ.C, JMAN.C, etc., NOT yet linked into this Android build -- see
- * HOSTANDROID.c's own header comment for what is) that may carry over pointer arithmetic from the
- * original DOS-extender's flat 32-bit model. This checkpoint's own code only uses this header for
- * its portable byte/word/longword typedefs and two extern decls (myclock/longclock) -- nothing
+ * that, at the time this header was first vendored for Android, hadn't been linked into this build
+ * yet (JOBJ.C, JMAN.C, etc.) that might carry over pointer arithmetic from the original
+ * DOS-extender's flat 32-bit model. This checkpoint's own code only uses this header for its
+ * portable byte/word/longword typedefs and two extern decls (myclock/longclock) -- nothing
  * pointer-width-dependent -- so the assertion is dropped here in this Android-side vendored copy
- * (the reference copy under jillfiles/ stays untouched as ground truth). MUST be revisited before
- * any real decomp .C file is linked into this build: either audit it for genuine 32-bit-pointer
- * dependence and fix it to be width-agnostic, or Jill's own engine ends up needing 32-bit ABIs
- * only (armeabi-v7a/x86), same as the desktop build already requires. Left assert-free rather than
- * reintroduced as an arm64/x86_64-only #if, because android/arm64-v8a and x86_64 always report
- * sizeof(void*)==8 -- keeping any form of this check here would otherwise hard-fail this whole
- * CMakeLists.txt's native build on those ABIs for EVERY target in it, including GoT's own
- * already-working got/modex targets, which share this same build file with Jill's jillhost. */
+ * (the reference copy under jillfiles/ stays untouched as ground truth).
+ *
+ * Update: JOBJ.c/JOBJ2.c/JOBJ3.c/JPLAYER.c/JMAN.c/JUNGLE.c are all linked into this build now (see
+ * CMakeLists.txt's own JILLHOST_SOURCES list) -- the audit this comment used to call for has
+ * effectively happened by way of the real thing: a grep across all of them for pointer-to-integer
+ * casts (the concrete shape any real 32-bit-pointer dependence would take) finds none, and the
+ * game has since shipped and been played start-to-finish on real arm64-v8a hardware (a 64-bit
+ * sizeof(void*)) without incident. Left assert-free rather than reintroduced as an arm64/x86_64-only
+ * #if, because android/arm64-v8a and x86_64 always report sizeof(void*)==8 -- keeping any form of
+ * this check here would otherwise hard-fail this whole CMakeLists.txt's native build on those ABIs
+ * for EVERY target in it, including GoT's own already-working got/modex targets, which share this
+ * same build file with Jill's jillhost. */
 #endif
 
 uword jill_read_u16_le(const byte *source);

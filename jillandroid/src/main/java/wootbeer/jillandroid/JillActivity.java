@@ -407,6 +407,81 @@ public class JillActivity extends Activity {
 		addMoreParams.topMargin = (int) dpToPx(20);
 		layout.addView(addMoreButton, addMoreParams);
 
+		// Android port addition, not upstream -- wootbeer's own ask: a simple About/credits
+		// screen, reachable from here since this is the first screen the app shows.
+		Button aboutButton = new Button(this);
+		aboutButton.setText("About");
+		aboutButton.setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				showAbout();
+			}
+		});
+		LinearLayout.LayoutParams aboutParams = buttonLayoutParams(buttonWidth);
+		aboutParams.topMargin = (int) dpToPx(8);
+		layout.addView(aboutButton, aboutParams);
+
+		setContentView(layout);
+	}
+
+	/**
+	 * Simple About/credits screen -- not upstream, wootbeer's own addition for the GitHub
+	 * release. Credits mirror the project's own README (the git.retrodamage.com source,
+	 * Descore, Nuked-OPL3), plus a link out to wootbeer's GitHub profile.
+	 */
+	private void showAbout() {
+		LinearLayout layout = new LinearLayout(this);
+		layout.setOrientation(LinearLayout.VERTICAL);
+		layout.setGravity(Gravity.CENTER);
+		layout.setBackgroundColor(Color.BLACK);
+		int pad = (int) dpToPx(24);
+		layout.setPadding(pad, pad, pad, pad);
+
+		TextView title = new TextView(this);
+		title.setText("Jill of the Jungle Android");
+		title.setTextColor(Color.WHITE);
+		title.setTextSize(22);
+		title.setGravity(Gravity.CENTER);
+		layout.addView(title);
+
+		TextView credits = new TextView(this);
+		credits.setText("Based from: git.retrodamage.com/jmarshall/jill-of-the-jungle\n"
+				+ "Uses Nuked-OPL3 (github.com/nukeykt/Nuked-OPL3) for audio playback\n"
+				+ "Powered by Descore");
+		credits.setTextColor(Color.LTGRAY);
+		credits.setGravity(Gravity.CENTER);
+		credits.setPadding(0, (int) dpToPx(16), 0, (int) dpToPx(24));
+		layout.addView(credits);
+
+		Button githubButton = new Button(this);
+		githubButton.setText("by wootbeer -- GitHub");
+		githubButton.setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				startActivity(new Intent(Intent.ACTION_VIEW,
+						Uri.parse("https://github.com/wootbeer")));
+			}
+		});
+		githubButton.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+		int githubButtonWidth = githubButton.getMeasuredWidth() + (int) dpToPx(16);
+		LinearLayout.LayoutParams githubParams = buttonLayoutParams(githubButtonWidth);
+		githubParams.topMargin = (int) dpToPx(8);
+		layout.addView(githubButton, githubParams);
+
+		Button backButton = new Button(this);
+		backButton.setText("Back");
+		backButton.setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				showEpisodeSelect(null);
+			}
+		});
+		backButton.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+		int backButtonWidth = backButton.getMeasuredWidth() + (int) dpToPx(16);
+		LinearLayout.LayoutParams backParams = buttonLayoutParams(backButtonWidth);
+		backParams.topMargin = (int) dpToPx(20);
+		layout.addView(backButton, backParams);
+
 		setContentView(layout);
 	}
 

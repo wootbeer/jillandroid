@@ -1,3 +1,11 @@
+## [0.2 (12-10-2026)]
+
+### Added
+- Simple About screen (credits + a link to wootbeer's GitHub), reachable from the episode picker
+
+### Changed
+- Code cleanup pass: fixed a few leftover comments that no longer matched the real, shipped code
+
 ## [0.1 (9-18-2026)]
 
 ### Added

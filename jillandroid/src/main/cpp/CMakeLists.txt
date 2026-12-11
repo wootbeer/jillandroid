@@ -207,19 +207,20 @@ set(JILLHOST_SOURCES
 		jill/CONFIG.c
 		# COPYFILE.c/PIXWRITE.c -- both small, both the same DOSIO.H -> POSIX / _itoa()->snprintf()
 		# swaps already used throughout this project (see each file's own header comment).
-		# copyfile() is the real save-game duplication helper (JUNGLE.C's save/load path, not yet
-		# ported, is its only caller); pixwrite() is a debug screenshot cheat (also only reachable
-		# from JUNGLE.C's not-yet-ported menu) -- its own header comment notes upstream's DOS-style
-		# "\screenN.RAW" absolute path is left as-is (harmless on POSIX, just an odd relative
-		# filename) since this is unreachable dev-only code, same reasoning as DESIGN.C's design()
+		# copyfile() is the real save-game duplication helper (JUNGLE.C's own real save/load path
+		# -- see that file's own entry below -- is its only caller); pixwrite() is a debug
+		# screenshot cheat, reachable from JUNGLE.C's own real menu via its hidden dev key -- its
+		# own header comment notes upstream's DOS-style "\screenN.RAW" absolute path is left as-is
+		# (harmless on POSIX, just an odd relative filename), same reasoning as DESIGN.C's design()
 		# being left unported for now.
 		jill/COPYFILE.c
 		jill/PIXWRITE.c
 		# JUNGLE.c -- the real ~1660-line game loop itself: level load/save, the save-game encode/
 		# decode helpers, text-message paging, the demo/macro playback wiring, the full menu system
-		# (jmenu()/domenu()/dodemo()/pageview()/printhi()), and main() (not called from anywhere
-		# yet -- jill_jni_bridge.c's test harness is unchanged by this stage; wiring a real entry
-		# point into it is later work). See that file's own header comment for its five real
+		# (jmenu()/domenu()/dodemo()/pageview()/printhi()), and main() -- called for real from
+		# jill_jni_bridge.c's jillMain() (see that file's own header comment: "jillMain() calls the
+		# real engine for real... runs Jill's real menu, real gameplay loop, real save/load, the
+		# works"). See that file's own header comment for its five real
 		# changes (SDL.h drop, DOSIO.H->POSIX, _itoa()/_ltoa()->snprintf(), _stricmp()/_strnicmp()->
 		# strcasecmp()/strncasecmp(), and the design() stand-in below) -- everything else is
 		# byte-identical logic. This is also what retired jill_jungle_stubs.c entirely: every

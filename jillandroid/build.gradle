@@ -24,12 +24,10 @@ android {
         // Android refuses to install an "update" over an existing install unless versionCode
         // is strictly higher than what's currently installed, and Obtainium/users rely on
         // versionName to see what's new.
-        // Reset to 1/"0.1" during this project's pre-release cleanup -- versionCode 2/"0.2" was
-        // leftover from when this module was first bootstrapped from wootbeer's God of Thunder
-        // Android port template (that project's own next release, not this one's). Jill's own
-        // CHANGELOG.md only has a [0.1] entry so far -- matches.
-        versionCode 1
-        versionName "0.1"
+        // 0.2 (2026-12-10): About screen + credits, plus a stale-comment cleanup pass -- see
+        // CHANGELOG.md and claude/pre-release-checklist.md's "Post-release update, round 1" entry.
+        versionCode 2
+        versionName "0.2"
         externalNativeBuild {
             cmake {
                 cFlags "-DANDROID_NDK", "-DDISABLE_IMPORTGL", "-DOGLES", "-DNASM", "-DNETWORK"

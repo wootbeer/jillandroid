@@ -16,7 +16,8 @@ import java.io.File;
  *
  * Deliberately still minimal in one real sense: no name-entry overlay (Jill's own save/load flow
  * has no equivalent of GoT's player-name prompt) and no "return to episode picker" path (see
- * onBackPressed()'s own comment below -- a deliberate, still-open TODO, not an oversight). Pause/
+ * onBackPressed()'s own comment below -- a deliberate, permanent design choice, not an oversight).
+ * Pause/
  * resume music handshake and on-screen touch controls are both real and wired up (onPause()/
  * onResume() below, jill_controls.c). Reuses JillActivity's own setImmersive()/fullscreen-flags
  * shape since that's plain Android boilerplate, not GoT-specific.
@@ -132,15 +133,16 @@ public class JillGameActivity extends Activity {
 	private static native void jillPause();
 
 	/** Android port addition, not upstream: overridden as a no-op so Back can't leave this screen
-	 *  at all right now, however it's triggered -- a real hardware/on-screen Back key press
-	 *  reaches JillView's onKeyDown/onKeyUp first (see that class's own comment: it now consumes
+	 *  at all, however it's triggered -- a real hardware/on-screen Back key press reaches
+	 *  JillView's onKeyDown/onKeyUp first (see that class's own comment: it now consumes
 	 *  KEYCODE_BACK there, forwarding it as key_shift/fire1 same as gamepad button B), but gesture
 	 *  navigation (an edge swipe) invokes onBackPressed() directly without ever going through the
 	 *  key-event path this Activity's views see, so it needed its own override too. This is wootbeer's
-	 *  explicit call, not a bug being papered over: there's currently no way back to JillActivity's
-	 *  episode picker from here, and he asked for exactly that -- a working "return to episode
-	 *  picker" feature is deferred to later, not implemented as part of this fix. When that feature
-	 *  is actually built, replace this override with real logic rather than just deleting it. */
+	 *  explicit, permanent call, not a bug being papered over or a TODO awaiting implementation:
+	 *  a 2026-12-10 gap-check flagged the missing "return to episode picker" path as a possible
+	 *  feature to add, and wootbeer declined it on purpose -- he doesn't want players accidentally
+	 *  backing out of a run mid-game. Leave this as a no-op; don't resurrect a real
+	 *  "return to picker" path here without asking him again first. */
 	@Override
 	public void onBackPressed() {
 	}
